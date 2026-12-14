@@ -8,6 +8,13 @@
       "when": 1797259147180,
       "tag": "0000_ecoabc_initial_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797261013092,
+      "tag": "0001_purchases_by_kg_or_bottle",
+      "breakpoints": true
     }
   ]
 }

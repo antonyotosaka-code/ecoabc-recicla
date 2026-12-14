@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All purchase state changes (create, claim, mark paid, cancel) and account-type assignment go through the security-definer SQL functions, never direct table writes. Why: the client has SELECT-only access to `purchases` and `user_roles`, so amounts and roles cannot be forged.
+- Account type lives in `public.user_roles` (`user` | `business`), set once by `register_account` or the signup trigger. Why: roles must not be editable from the profile.
+- Signed-in pages live under `src/routes/_authenticated/` and read data with the browser client plus `queryOptions` in `src/lib/queries.ts`. Why: one place for query keys and RLS-scoped reads.
+- `purchases.weight_kg` and `purchases.price_per_kg` are deprecated; use `quantity`, `unit_price` and `pricing_mode`. Why: purchases can be priced per kilo or per bottle.
+- UI copy is Spanish (Peru); amounts are shown in soles via `money()` in `src/lib/format.ts`.
