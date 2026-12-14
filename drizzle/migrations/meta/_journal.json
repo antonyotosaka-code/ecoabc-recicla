@@ -15,6 +15,20 @@
       "when": 1797261013092,
       "tag": "0001_purchases_by_kg_or_bottle",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797262331877,
+      "tag": "0002_add_collector_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797262375266,
+      "tag": "0003_pickup_requests",
+      "breakpoints": true
     }
   ]
 }
