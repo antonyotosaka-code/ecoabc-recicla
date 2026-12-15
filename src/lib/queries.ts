@@ -6,6 +6,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 export type Purchase = Database["public"]["Tables"]["purchases"]["Row"];
 export type Business = Database["public"]["Tables"]["businesses"]["Row"];
+export type Pickup = Database["public"]["Tables"]["pickup_requests"]["Row"];
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 
 export const accountQuery = () =>
@@ -24,10 +25,12 @@ export const accountQuery = () =>
       if (role.error) throw new Error(role.error.message);
       if (profile.error) throw new Error(profile.error.message);
       if (business.error) throw new Error(business.error.message);
+      const rawRole = role.data?.role ?? null;
       return {
         userId: user.id,
         email: user.email ?? "",
-        role: role.data?.role ?? null,
+        role: rawRole === "collector" ? ("business" as const) : rawRole,
+        collector: rawRole === "collector",
         profile: profile.data,
         business: business.data,
       };
@@ -74,6 +77,22 @@ export const businessesQuery = () =>
         .from("businesses")
         .select("id, name, address, district, phone, price_per_kg, price_per_bottle")
         .order("name")
+        .limit(500);
+      if (error) throw new Error(error.message);
+      return data;
+    },
+  });
+
+/** Pickup requests the signed-in account may see: its own, or all of them for the EcoABC team. */
+export const pickupsQuery = () =>
+  queryOptions({
+    queryKey: ["pickups"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("pickup_requests")
+        .select("*")
+        .order("pickup_date", { ascending: true })
+        .order("created_at", { ascending: false })
         .limit(500);
       if (error) throw new Error(error.message);
       return data;

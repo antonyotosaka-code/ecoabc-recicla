@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
-import { History, Home, MapPin, PlusCircle, QrCode, User } from "lucide-react";
+import { History, Home, MapPin, PlusCircle, QrCode, Truck, User } from "lucide-react";
 
 import { Logo } from "@/components/logo";
 import { supabase } from "@/integrations/supabase/client";
@@ -24,6 +24,7 @@ export const Route = createFileRoute("/_authenticated")({
 const userNav = [
   { to: "/inicio", label: "Inicio", icon: Home },
   { to: "/escanear", label: "Escanear", icon: QrCode },
+  { to: "/recojo", label: "Recojo", icon: Truck },
   { to: "/centros", label: "Centros", icon: MapPin },
   { to: "/historial", label: "Historial", icon: History },
   { to: "/perfil", label: "Perfil", icon: User },
@@ -36,9 +37,23 @@ const businessNav = [
   { to: "/perfil", label: "Perfil", icon: User },
 ] as const;
 
+const collectorNav = [
+  { to: "/inicio", label: "Inicio", icon: Home },
+  { to: "/recojos", label: "Recojos", icon: Truck },
+  { to: "/nueva-compra", label: "Comprar", icon: PlusCircle },
+  { to: "/historial", label: "Historial", icon: History },
+  { to: "/perfil", label: "Perfil", icon: User },
+] as const;
+
 function Shell() {
   const { data: account } = useSuspenseQuery(accountQuery());
-  const nav = account.role === "business" ? businessNav : account.role === "user" ? userNav : [];
+  const nav = account.collector
+    ? collectorNav
+    : account.role === "business"
+      ? businessNav
+      : account.role === "user"
+        ? userNav
+        : [];
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -49,7 +64,11 @@ function Shell() {
           </Link>
           {account.role && (
             <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
-              {account.role === "business" ? "Negocio" : "Usuario"}
+              {account.collector
+                ? "Equipo EcoABC"
+                : account.role === "business"
+                  ? "Negocio"
+                  : "Usuario"}
             </span>
           )}
         </div>

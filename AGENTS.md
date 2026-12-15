@@ -36,3 +36,5 @@ use the editor.
 - Signed-in pages live under `src/routes/_authenticated/` and read data with the browser client plus `queryOptions` in `src/lib/queries.ts`. Why: one place for query keys and RLS-scoped reads.
 - `purchases.weight_kg` and `purchases.price_per_kg` are deprecated; use `quantity`, `unit_price` and `pricing_mode`. Why: purchases can be priced per kilo or per bottle.
 - UI copy is Spanish (Peru); amounts are shown in soles via `money()` in `src/lib/format.ts`.
+- Home pickups live in `public.pickup_requests`; request, cancel and mark-collected go through `request_pickup`, `cancel_pickup` and `mark_pickup_collected`, and the pickup day comes from `next_pickup_date()` (mirrored by `nextPickupDate` in `src/lib/format.ts`). Why: one place decides the weekly day, and the client is SELECT-only.
+- The `collector` role (EcoABC team) is assigned only by a data change, never by `register_account`; `accountQuery` exposes it as `role: "business"` plus `collector: true`, and it owns a `businesses` row for its prices. Why: the team buys at the door like a business and nobody may self-register as team.

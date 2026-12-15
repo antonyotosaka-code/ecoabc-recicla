@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcAmount, extractCode } from "@/lib/format";
+import { calcAmount, extractCode, nextPickupDate } from "@/lib/format";
 
 describe("monto de una compra", () => {
   it("por kilo: peso por el precio por kilo", () => {
@@ -23,5 +23,17 @@ describe("código de una compra", () => {
   });
   it("rechaza textos que no son un código", () => {
     expect(extractCode("hola")).toBeNull();
+  });
+});
+
+describe("día de recojo a domicilio", () => {
+  it("es el sábado siguiente", () => {
+    expect(nextPickupDate(new Date("2026-12-15T20:36:00Z"))).toBe("2026-12-19");
+  });
+  it("lo pedido un sábado pasa al sábado de la semana siguiente", () => {
+    expect(nextPickupDate(new Date("2026-12-19T15:00:00Z"))).toBe("2026-12-26");
+  });
+  it("usa la hora de Lima", () => {
+    expect(nextPickupDate(new Date("2026-12-19T03:00:00Z"))).toBe("2026-12-19");
   });
 });

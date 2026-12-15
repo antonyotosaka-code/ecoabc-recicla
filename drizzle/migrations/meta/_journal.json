@@ -29,6 +29,13 @@
       "when": 1797262375266,
       "tag": "0003_pickup_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797367048826,
+      "tag": "0004_pickup_day_saturday",
+      "breakpoints": true
     }
   ]
 }

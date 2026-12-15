@@ -20,6 +20,8 @@ import { Route as AuthenticatedHistorialRouteImport } from './routes/_authentica
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
 import { Route as AuthenticatedNuevaCompraRouteImport } from './routes/_authenticated/nueva-compra'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthenticatedRecojoRouteImport } from './routes/_authenticated/recojo'
+import { Route as AuthenticatedRecojosRouteImport } from './routes/_authenticated/recojos'
 import { Route as AuthenticatedCompraIdRouteImport } from './routes/_authenticated/compra.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -78,6 +80,16 @@ const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRecojoRoute = AuthenticatedRecojoRouteImport.update({
+  id: '/recojo',
+  path: '/recojo',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRecojosRoute = AuthenticatedRecojosRouteImport.update({
+  id: '/recojos',
+  path: '/recojos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCompraIdRoute = AuthenticatedCompraIdRouteImport.update({
   id: '/compra/$id',
   path: '/compra/$id',
@@ -95,6 +107,8 @@ export interface FileRoutesByFullPath {
   '/inicio': typeof AuthenticatedInicioRoute
   '/nueva-compra': typeof AuthenticatedNuevaCompraRoute
   '/perfil': typeof AuthenticatedPerfilRoute
+  '/recojo': typeof AuthenticatedRecojoRoute
+  '/recojos': typeof AuthenticatedRecojosRoute
   '/compra/$id': typeof AuthenticatedCompraIdRoute
 }
 export interface FileRoutesByTo {
@@ -108,6 +122,8 @@ export interface FileRoutesByTo {
   '/inicio': typeof AuthenticatedInicioRoute
   '/nueva-compra': typeof AuthenticatedNuevaCompraRoute
   '/perfil': typeof AuthenticatedPerfilRoute
+  '/recojo': typeof AuthenticatedRecojoRoute
+  '/recojos': typeof AuthenticatedRecojosRoute
   '/compra/$id': typeof AuthenticatedCompraIdRoute
 }
 export interface FileRoutesById {
@@ -123,6 +139,8 @@ export interface FileRoutesById {
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
   '/_authenticated/nueva-compra': typeof AuthenticatedNuevaCompraRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/_authenticated/recojo': typeof AuthenticatedRecojoRoute
+  '/_authenticated/recojos': typeof AuthenticatedRecojosRoute
   '/_authenticated/compra/$id': typeof AuthenticatedCompraIdRoute
 }
 export interface FileRouteTypes {
@@ -138,6 +156,8 @@ export interface FileRouteTypes {
     | '/inicio'
     | '/nueva-compra'
     | '/perfil'
+    | '/recojo'
+    | '/recojos'
     | '/compra/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -151,6 +171,8 @@ export interface FileRouteTypes {
     | '/inicio'
     | '/nueva-compra'
     | '/perfil'
+    | '/recojo'
+    | '/recojos'
     | '/compra/$id'
   id:
     | '__root__'
@@ -165,6 +187,8 @@ export interface FileRouteTypes {
     | '/_authenticated/inicio'
     | '/_authenticated/nueva-compra'
     | '/_authenticated/perfil'
+    | '/_authenticated/recojo'
+    | '/_authenticated/recojos'
     | '/_authenticated/compra/$id'
   fileRoutesById: FileRoutesById
 }
@@ -254,6 +278,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPerfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/recojo': {
+      id: '/_authenticated/recojo'
+      path: '/recojo'
+      fullPath: '/recojo'
+      preLoaderRoute: typeof AuthenticatedRecojoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/recojos': {
+      id: '/_authenticated/recojos'
+      path: '/recojos'
+      fullPath: '/recojos'
+      preLoaderRoute: typeof AuthenticatedRecojosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/compra/$id': {
       id: '/_authenticated/compra/$id'
       path: '/compra/$id'
@@ -272,6 +310,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
   AuthenticatedNuevaCompraRoute: typeof AuthenticatedNuevaCompraRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+  AuthenticatedRecojoRoute: typeof AuthenticatedRecojoRoute
+  AuthenticatedRecojosRoute: typeof AuthenticatedRecojosRoute
   AuthenticatedCompraIdRoute: typeof AuthenticatedCompraIdRoute
 }
 
@@ -283,6 +323,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
   AuthenticatedNuevaCompraRoute: AuthenticatedNuevaCompraRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+  AuthenticatedRecojoRoute: AuthenticatedRecojoRoute,
+  AuthenticatedRecojosRoute: AuthenticatedRecojosRoute,
   AuthenticatedCompraIdRoute: AuthenticatedCompraIdRoute,
 }
 

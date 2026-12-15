@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, PlusCircle, QrCode } from "lucide-react";
+import { ArrowRight, PlusCircle, QrCode, Truck } from "lucide-react";
 
 import { EmptyState, PurchaseRow } from "@/components/purchase-row";
 import { RouteError, RouteNotFound } from "@/components/route-states";
@@ -67,6 +67,15 @@ function Home() {
         </dl>
       </section>
 
+      {account.collector && (
+        <Cta
+          to="/recojos"
+          icon={Truck}
+          title="Recojos a domicilio"
+          text="Direcciones para recoger este sábado"
+        />
+      )}
+
       {business ? (
         <Cta
           to="/nueva-compra"
@@ -80,6 +89,15 @@ function Home() {
           icon={QrCode}
           title="Escanear QR"
           text="Cobra las botellas que acabas de entregar"
+        />
+      )}
+
+      {!business && (
+        <Cta
+          to="/recojo"
+          icon={Truck}
+          title="Recojo a domicilio"
+          text="Pasamos por tus botellas cada sábado"
         />
       )}
 
@@ -131,7 +149,7 @@ function Cta({
   title,
   text,
 }: {
-  to: "/nueva-compra" | "/escanear";
+  to: "/nueva-compra" | "/escanear" | "/recojo" | "/recojos";
   icon: typeof QrCode;
   title: string;
   text: string;

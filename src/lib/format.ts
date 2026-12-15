@@ -68,3 +68,24 @@ export function formatDate(iso: string): string {
     minute: "2-digit",
   }).format(new Date(iso));
 }
+
+const LIMA_OFFSET_MS = 5 * 60 * 60 * 1000;
+const PICKUP_WEEKDAY = 6; // Saturday
+
+/** Day the truck passes for a request made at `now`: the next Saturday in Lima, never the same day. */
+export function nextPickupDate(now: Date): string {
+  const lima = new Date(now.getTime() - LIMA_OFFSET_MS);
+  const ahead = ((PICKUP_WEEKDAY - lima.getUTCDay() + 6) % 7) + 1;
+  lima.setUTCDate(lima.getUTCDate() + ahead);
+  return lima.toISOString().slice(0, 10);
+}
+
+/** "sábado 19 de diciembre" from a YYYY-MM-DD date. */
+export function formatDay(date: string): string {
+  return new Intl.DateTimeFormat("es-PE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}
