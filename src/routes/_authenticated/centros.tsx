@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Phone } from "lucide-react";
 
+import acopioImg from "@/assets/centro-acopio-abancay.jpg.asset.json";
 import { EmptyState } from "@/components/purchase-row";
 import { RouteError, RouteNotFound } from "@/components/route-states";
 import { money } from "@/lib/format";
@@ -23,8 +24,17 @@ function Centers() {
     <div className="space-y-5">
       <div>
         <h1 className="text-3xl font-extrabold">Centros de acopio</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Negocios que compran tus botellas PET.</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Negocios de Abancay que compran tus botellas PET.
+        </p>
       </div>
+      <img
+        src={acopioImg.url}
+        alt="Centro de acopio pesando botellas PET"
+        width={1200}
+        height={900}
+        className="aspect-video w-full rounded-3xl object-cover"
+      />
       {businesses.length === 0 ? (
         <EmptyState
           title="Aún no hay centros registrados"

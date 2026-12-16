@@ -9,6 +9,7 @@ import {
   Field,
   validateAccountForm,
 } from "@/components/account-fields";
+import authImg from "@/assets/centro-acopio-abancay.jpg.asset.json";
 import { GoogleButton } from "@/components/google-button";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -154,7 +155,14 @@ function AuthPage() {
         : "Recupera tu contraseña";
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8">
+    <div className="min-h-screen bg-background px-4 py-8 lg:pr-[50vw]">
+      <img
+        src={authImg.url}
+        alt="Centro de acopio de botellas PET en Abancay"
+        width={1200}
+        height={900}
+        className="fixed inset-y-0 right-0 hidden h-full w-1/2 object-cover lg:block"
+      />
       <div className="mx-auto max-w-md">
         <Link to="/" aria-label="EcoABC, ir al inicio">
           <Logo />

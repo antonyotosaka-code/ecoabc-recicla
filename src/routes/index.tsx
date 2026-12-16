@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Banknote, QrCode, Scale, Store } from "lucide-react";
+import { ArrowRight, Banknote, CalendarDays, MapPin, QrCode, Scale, Truck } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import acopioImg from "@/assets/centro-acopio-abancay.jpg.asset.json";
+import recojoImg from "@/assets/recojo-domicilio-abancay.jpg.asset.json";
+import heroImg from "@/assets/vecina-botellas-abancay.jpg.asset.json";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,16 +12,17 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EcoABC — Vende tus botellas PET y cobra por Yape, Plin o BCP" },
+      { title: "EcoABC — Vende tus botellas PET en Abancay" },
       {
         name: "description",
         content:
-          "Lleva tus botellas PET a un centro de acopio, escanea el código QR y recibe tu pago. Regístrate como usuario o como negocio.",
+          "Recicla botellas PET en Abancay: véndelas en un centro de acopio o pide recojo a domicilio cada sábado, escanea el QR y cobra por Yape, Plin o BCP.",
       },
-      { property: "og:title", content: "EcoABC — Vende tus botellas PET" },
+      { property: "og:title", content: "EcoABC — Vende tus botellas PET en Abancay" },
       {
         property: "og:description",
-        content: "Recicla botellas PET, escanea el QR del centro de acopio y recibe tu pago.",
+        content:
+          "Recicla botellas PET en Abancay, escanea el QR del centro de acopio y recibe tu pago.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,13 +34,13 @@ export const Route = createFileRoute("/")({
 const steps = [
   {
     icon: Scale,
-    title: "Lleva tus botellas",
-    text: "Entrégalas en un centro de acopio. Las pesan o las cuentan.",
+    title: "Junta tus botellas",
+    text: "Llévalas a un centro de acopio o pide que pasemos por tu casa. Se pesan o se cuentan.",
   },
   {
     icon: QrCode,
     title: "Escanea el QR",
-    text: "El negocio genera un código con el monto de tu venta.",
+    text: "Te muestran un código con el monto exacto de tu venta.",
   },
   {
     icon: Banknote,
@@ -53,38 +57,25 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
+      <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Logo />
-        {signedIn ? (
-          <Button asChild variant="outline" className="rounded-full">
-            <Link to="/inicio">Mi cuenta</Link>
-          </Button>
-        ) : (
-          <Button asChild variant="outline" className="rounded-full">
-            <Link to="/auth">Iniciar sesión</Link>
-          </Button>
-        )}
+        <Button asChild variant="outline" className="rounded-full">
+          {signedIn ? <Link to="/inicio">Mi cuenta</Link> : <Link to="/auth">Iniciar sesión</Link>}
+        </Button>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 pb-16">
-        <section className="relative mt-2 overflow-hidden rounded-[2rem] bg-primary-deep px-6 py-12 text-primary-foreground shadow-soft sm:px-12 sm:py-20">
-          <div
-            aria-hidden="true"
-            className="absolute -right-16 -top-16 size-56 rounded-full bg-accent/90"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-24 right-10 size-48 rounded-full border-[18px] border-primary"
-          />
-          <div className="relative max-w-xl">
-            <p className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
-              Reciclaje de botellas PET
+      <main className="mx-auto max-w-6xl px-4 pb-16">
+        <section className="relative mt-2 grid overflow-hidden rounded-[2rem] bg-primary-deep text-primary-foreground shadow-soft lg:grid-cols-2">
+          <div className="relative px-6 py-10 sm:px-12 sm:py-16">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+              <MapPin className="size-3.5" /> Abancay, Apurímac
             </p>
             <h1 className="mt-5 text-5xl font-extrabold leading-[0.95] sm:text-7xl">
               Tus botellas valen <span className="text-accent">dinero.</span>
             </h1>
             <p className="mt-5 max-w-md text-base text-primary-foreground/80 sm:text-lg">
-              Véndelas en un centro de acopio, escanea su código QR y cobra por Yape, Plin o BCP.
+              Vende tus botellas PET en los centros de acopio de Abancay o pide recojo en tu casa.
+              Escanea el QR y cobra por Yape, Plin o BCP.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button
@@ -104,9 +95,24 @@ function Index() {
               </Button>
             </div>
           </div>
+          <div className="relative min-h-72 lg:min-h-[32rem]">
+            <img
+              src={heroImg.url}
+              alt="Vecina de Abancay con una bolsa llena de botellas PET para reciclar"
+              fetchPriority="high"
+              width={1200}
+              height={900}
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 rounded-2xl bg-card px-4 py-3 text-card-foreground shadow-soft">
+              <p className="text-xs text-muted-foreground">Pago recibido</p>
+              <p className="font-display text-2xl font-extrabold text-primary">S/ 3.00</p>
+              <p className="text-xs text-muted-foreground">2.5 kg de botellas</p>
+            </div>
+          </div>
         </section>
 
-        <section className="mt-14">
+        <section className="mt-16">
           <h2 className="text-3xl font-extrabold sm:text-4xl">Así funciona</h2>
           <ol className="mt-6 grid gap-4 sm:grid-cols-3">
             {steps.map((s, i) => (
@@ -124,25 +130,63 @@ function Index() {
           </ol>
         </section>
 
-        <section className="mt-14 grid gap-6 rounded-[2rem] bg-accent p-6 text-accent-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-10">
-          <div className="min-w-0">
-            <Store className="size-8" />
-            <h2 className="mt-3 text-3xl font-extrabold">¿Tienes un centro de acopio?</h2>
-            <p className="mt-2 max-w-lg text-sm sm:text-base">
+        <section className="mt-16 grid items-center gap-8 lg:grid-cols-2">
+          <img
+            src={recojoImg.url}
+            alt="El camión de EcoABC recoge bolsas de botellas en una casa de Abancay"
+            loading="lazy"
+            width={1200}
+            height={900}
+            className="aspect-4/3 w-full rounded-[2rem] object-cover shadow-soft"
+          />
+          <div>
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-wider text-secondary-foreground">
+              <Truck className="size-3.5" /> Recojo a domicilio
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">
+              Pasamos por tu casa cada sábado.
+            </h2>
+            <p className="mt-3 max-w-lg text-muted-foreground">
+              Deja tu dirección en la app y nuestro camión recorre Abancay una vez por semana.
+              Pesamos o contamos tus botellas en la puerta y te pagamos con un código QR.
+            </p>
+            <p className="mt-5 flex items-center gap-2 text-sm font-semibold">
+              <CalendarDays className="size-4 text-primary" /> Pide tu recojo hasta el viernes
+            </p>
+            <Button asChild className="mt-6 h-12 rounded-full px-6 text-base font-bold">
+              <Link to="/auth" search={{ modo: "registro" }}>
+                Quiero que pasen por mi casa
+              </Link>
+            </Button>
+          </div>
+        </section>
+
+        <section className="mt-16 grid overflow-hidden rounded-[2rem] bg-accent text-accent-foreground lg:grid-cols-2">
+          <div className="p-6 sm:p-12">
+            <h2 className="text-3xl font-extrabold sm:text-5xl">¿Tienes un centro de acopio?</h2>
+            <p className="mt-3 max-w-lg text-sm sm:text-base">
               Regístrate como negocio, fija tu precio por kilo o por botella y genera un código QR
               por cada compra. Todo queda en tu historial.
             </p>
+            <Button asChild className="mt-6 h-12 rounded-full px-6 text-base font-bold">
+              <Link to="/auth" search={{ modo: "registro" }}>
+                Registrar mi negocio
+              </Link>
+            </Button>
           </div>
-          <Button asChild className="h-12 rounded-full px-6 text-base font-bold">
-            <Link to="/auth" search={{ modo: "registro" }}>
-              Registrar mi negocio
-            </Link>
-          </Button>
+          <img
+            src={acopioImg.url}
+            alt="Un centro de acopio pesa una bolsa de botellas mientras la vecina escanea el código QR"
+            loading="lazy"
+            width={1200}
+            height={900}
+            className="aspect-4/3 size-full object-cover lg:aspect-auto"
+          />
         </section>
       </main>
 
       <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        EcoABC · Reciclaje de botellas PET
+        EcoABC · Reciclaje de botellas PET en Abancay, Perú
       </footer>
     </div>
   );

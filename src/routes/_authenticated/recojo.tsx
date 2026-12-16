@@ -4,6 +4,7 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+import recojoImg from "@/assets/recojo-domicilio-abancay.jpg.asset.json";
 import { Field } from "@/components/account-fields";
 import { EmptyState } from "@/components/purchase-row";
 import { RouteError, RouteNotFound } from "@/components/route-states";
@@ -81,9 +82,18 @@ function PickupPage() {
       <div>
         <h1 className="text-3xl font-extrabold">Recojo a domicilio</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Pasamos una vez por semana, cada sábado, por las casas de todos los que lo pidieron.
+          Pasamos por Abancay una vez por semana, cada sábado, por las casas de todos los que lo
+          pidieron.
         </p>
       </div>
+
+      <img
+        src={recojoImg.url}
+        alt="El camión de EcoABC recoge botellas en una casa de Abancay"
+        width={1200}
+        height={900}
+        className="aspect-video w-full rounded-3xl object-cover"
+      />
 
       {active ? (
         <section className="space-y-4 rounded-3xl bg-primary-deep p-5 text-primary-foreground shadow-soft">
