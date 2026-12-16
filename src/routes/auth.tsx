@@ -9,7 +9,7 @@ import {
   Field,
   validateAccountForm,
 } from "@/components/account-fields";
-import authImg from "@/assets/centro-acopio-abancay.jpg.asset.json";
+import authImg from "@/assets/vecina-botellas-abancay.jpg.asset.json";
 import { GoogleButton } from "@/components/google-button";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -158,7 +158,7 @@ function AuthPage() {
     <div className="min-h-screen bg-background px-4 py-8 lg:pr-[50vw]">
       <img
         src={authImg.url}
-        alt="Centro de acopio de botellas PET en Abancay"
+        alt="Vecina de Abancay con una bolsa de botellas PET"
         width={1200}
         height={900}
         className="fixed inset-y-0 right-0 hidden h-full w-1/2 object-cover lg:block"
