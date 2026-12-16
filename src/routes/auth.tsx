@@ -161,7 +161,7 @@ function AuthPage() {
         alt="Vecina de Abancay con una bolsa de botellas PET"
         width={1200}
         height={900}
-        className="fixed inset-y-0 right-0 hidden h-full w-1/2 object-cover lg:block"
+        className="fixed inset-y-0 right-0 hidden h-full w-1/2 object-cover object-[35%_center] lg:block"
       />
       <div className="mx-auto max-w-md">
         <Link to="/" aria-label="EcoABC, ir al inicio">
