@@ -1,10 +1,11 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
-import { History, Home, MapPin, PlusCircle, QrCode, Truck, User } from "lucide-react";
+import { Bell, History, Home, MapPin, PlusCircle, QrCode, Truck, User } from "lucide-react";
 
 import { Logo } from "@/components/logo";
 import { supabase } from "@/integrations/supabase/client";
-import { accountQuery } from "@/lib/queries";
+import { useNotificationsRealtime } from "@/hooks/use-notifications";
+import { accountQuery, notificationsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -47,6 +48,9 @@ const collectorNav = [
 
 function Shell() {
   const { data: account } = useSuspenseQuery(accountQuery());
+  const { data: notifications } = useQuery(notificationsQuery());
+  useNotificationsRealtime(account.userId);
+  const unread = notifications?.filter((n) => !n.read_at).length ?? 0;
   const nav = account.collector
     ? collectorNav
     : account.role === "business"
@@ -63,13 +67,32 @@ function Shell() {
             <Logo />
           </Link>
           {account.role && (
-            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
-              {account.collector
-                ? "Equipo EcoABC"
-                : account.role === "business"
-                  ? "Negocio"
-                  : "Usuario"}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+                {account.admin
+                  ? "Administrador"
+                  : account.collector
+                    ? "Equipo EcoABC"
+                    : account.role === "business"
+                      ? "Negocio"
+                      : "Usuario"}
+              </span>
+              <Link
+                to="/notificaciones"
+                aria-label={
+                  unread > 0 ? `Notificaciones, ${unread} sin leer` : "Notificaciones"
+                }
+                className="relative grid size-9 place-items-center rounded-full text-foreground hover:bg-secondary"
+                activeProps={{ className: "bg-secondary text-primary" }}
+              >
+                <Bell className="size-5" />
+                {unread > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 grid min-w-4.5 place-items-center rounded-full bg-destructive px-1 text-[10px] font-bold leading-4.5 text-destructive-foreground">
+                    {unread > 9 ? "9+" : unread}
+                  </span>
+                )}
+              </Link>
+            </div>
           )}
         </div>
       </header>

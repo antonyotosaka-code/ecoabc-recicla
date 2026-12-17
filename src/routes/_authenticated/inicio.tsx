@@ -72,7 +72,7 @@ function Home() {
           to="/recojos"
           icon={Truck}
           title="Recojos a domicilio"
-          text="Direcciones para recoger este sábado"
+          text={account.admin ? "Organiza la ruta del sábado" : "Tus recojos asignados para este sábado"}
         />
       )}
 

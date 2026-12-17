@@ -18,6 +18,7 @@ import { Route as AuthenticatedCompletarRegistroRouteImport } from './routes/_au
 import { Route as AuthenticatedEscanearRouteImport } from './routes/_authenticated/escanear'
 import { Route as AuthenticatedHistorialRouteImport } from './routes/_authenticated/historial'
 import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
 import { Route as AuthenticatedNuevaCompraRouteImport } from './routes/_authenticated/nueva-compra'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedRecojoRouteImport } from './routes/_authenticated/recojo'
@@ -69,6 +70,12 @@ const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
   path: '/inicio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedNotificacionesRoute =
+  AuthenticatedNotificacionesRouteImport.update({
+    id: '/notificaciones',
+    path: '/notificaciones',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedNuevaCompraRoute =
   AuthenticatedNuevaCompraRouteImport.update({
     id: '/nueva-compra',
@@ -105,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/escanear': typeof AuthenticatedEscanearRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/nueva-compra': typeof AuthenticatedNuevaCompraRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/recojo': typeof AuthenticatedRecojoRoute
@@ -120,6 +128,7 @@ export interface FileRoutesByTo {
   '/escanear': typeof AuthenticatedEscanearRoute
   '/historial': typeof AuthenticatedHistorialRoute
   '/inicio': typeof AuthenticatedInicioRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/nueva-compra': typeof AuthenticatedNuevaCompraRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/recojo': typeof AuthenticatedRecojoRoute
@@ -137,6 +146,7 @@ export interface FileRoutesById {
   '/_authenticated/escanear': typeof AuthenticatedEscanearRoute
   '/_authenticated/historial': typeof AuthenticatedHistorialRoute
   '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/_authenticated/nueva-compra': typeof AuthenticatedNuevaCompraRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/recojo': typeof AuthenticatedRecojoRoute
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/escanear'
     | '/historial'
     | '/inicio'
+    | '/notificaciones'
     | '/nueva-compra'
     | '/perfil'
     | '/recojo'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/escanear'
     | '/historial'
     | '/inicio'
+    | '/notificaciones'
     | '/nueva-compra'
     | '/perfil'
     | '/recojo'
@@ -185,6 +197,7 @@ export interface FileRouteTypes {
     | '/_authenticated/escanear'
     | '/_authenticated/historial'
     | '/_authenticated/inicio'
+    | '/_authenticated/notificaciones'
     | '/_authenticated/nueva-compra'
     | '/_authenticated/perfil'
     | '/_authenticated/recojo'
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInicioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/notificaciones': {
+      id: '/_authenticated/notificaciones'
+      path: '/notificaciones'
+      fullPath: '/notificaciones'
+      preLoaderRoute: typeof AuthenticatedNotificacionesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/nueva-compra': {
       id: '/_authenticated/nueva-compra'
       path: '/nueva-compra'
@@ -308,6 +328,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEscanearRoute: typeof AuthenticatedEscanearRoute
   AuthenticatedHistorialRoute: typeof AuthenticatedHistorialRoute
   AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedNotificacionesRoute: typeof AuthenticatedNotificacionesRoute
   AuthenticatedNuevaCompraRoute: typeof AuthenticatedNuevaCompraRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedRecojoRoute: typeof AuthenticatedRecojoRoute
@@ -321,6 +342,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEscanearRoute: AuthenticatedEscanearRoute,
   AuthenticatedHistorialRoute: AuthenticatedHistorialRoute,
   AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedNotificacionesRoute: AuthenticatedNotificacionesRoute,
   AuthenticatedNuevaCompraRoute: AuthenticatedNuevaCompraRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedRecojoRoute: AuthenticatedRecojoRoute,

@@ -89,3 +89,48 @@ export function formatDay(date: string): string {
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
 }
+
+export type PickupStatus = "requested" | "scheduled" | "on_the_way" | "collected" | "cancelled";
+
+export function pickupStatusLabel(status: PickupStatus): string {
+  switch (status) {
+    case "requested":
+      return "Pendiente";
+    case "scheduled":
+      return "Programado";
+    case "on_the_way":
+      return "Recolector en camino";
+    case "collected":
+      return "Recogido";
+    case "cancelled":
+      return "Cancelado";
+  }
+}
+
+/** A pickup still waiting for the truck. */
+export function isOpenPickup(status: PickupStatus): boolean {
+  return status === "requested" || status === "scheduled" || status === "on_the_way";
+}
+
+/** The user may cancel until the collector is on the way. */
+export function canCancelPickup(status: PickupStatus): boolean {
+  return status === "requested" || status === "scheduled";
+}
+
+export const PICKUP_ZONES = [
+  "Centro",
+  "Patibamba",
+  "Villa Ampay",
+  "Las Américas",
+  "Bella Vista",
+  "Pueblo Libre",
+  "Condebamba",
+  "Tamburco",
+  "Otra zona",
+] as const;
+
+/** Plaza de Armas de Abancay. */
+export const ABANCAY_CENTER = { lat: -13.6339, lng: -72.8814 };
+
+export const SELECT_CLASS =
+  "h-9 w-full rounded-md border border-input bg-card px-3 text-base shadow-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring md:text-sm";
