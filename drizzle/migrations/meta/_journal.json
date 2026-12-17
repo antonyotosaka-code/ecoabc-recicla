@@ -36,6 +36,20 @@
       "when": 1797367048826,
       "tag": "0004_pickup_day_saturday",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797529587508,
+      "tag": "0005_pickup_statuses_and_admin_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797529692788,
+      "tag": "0006_pickup_route_management",
+      "breakpoints": true
     }
   ]
 }

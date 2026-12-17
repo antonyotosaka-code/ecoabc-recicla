@@ -59,51 +59,144 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          pickup_id: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          pickup_id?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          pickup_id?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_pickup_id_fkey"
+            columns: ["pickup_id"]
+            isOneToOne: false
+            referencedRelation: "pickup_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pickup_requests: {
         Row: {
           address: string
           cancelled_at: string | null
           collected_at: string | null
+          collector_id: string | null
+          collector_name: string | null
           contact_name: string
           created_at: string
           district: string
+          estimate_mode: string
+          estimate_quantity: number | null
           id: string
+          lat: number | null
+          lng: number | null
+          on_the_way_at: string | null
           phone: string
+          photo_path: string | null
           pickup_date: string
+          purchase_id: string | null
           reference: string
+          scheduled_at: string | null
           status: Database["public"]["Enums"]["pickup_status"]
           user_id: string
+          zone: string
         }
         ComputedFields: never
         Insert: {
           address: string
           cancelled_at?: string | null
           collected_at?: string | null
+          collector_id?: string | null
+          collector_name?: string | null
           contact_name: string
           created_at?: string
           district: string
+          estimate_mode?: string
+          estimate_quantity?: number | null
           id?: string
+          lat?: number | null
+          lng?: number | null
+          on_the_way_at?: string | null
           phone: string
+          photo_path?: string | null
           pickup_date: string
+          purchase_id?: string | null
           reference?: string
+          scheduled_at?: string | null
           status?: Database["public"]["Enums"]["pickup_status"]
           user_id: string
+          zone?: string
         }
         Update: {
           address?: string
           cancelled_at?: string | null
           collected_at?: string | null
+          collector_id?: string | null
+          collector_name?: string | null
           contact_name?: string
           created_at?: string
           district?: string
+          estimate_mode?: string
+          estimate_quantity?: number | null
           id?: string
+          lat?: number | null
+          lng?: number | null
+          on_the_way_at?: string | null
           phone?: string
+          photo_path?: string | null
           pickup_date?: string
+          purchase_id?: string | null
           reference?: string
+          scheduled_at?: string | null
           status?: Database["public"]["Enums"]["pickup_status"]
           user_id?: string
+          zone?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "pickup_requests_collector_id_fkey"
+            columns: ["collector_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pickup_requests_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "purchases"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "pickup_requests_user_id_fkey"
             columns: ["user_id"]
@@ -253,6 +346,38 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _ensure_team_business: { Args: { _user_id: string }; Returns: undefined }
+      _issue_purchase: {
+        Args: { _business_id: string; _mode: string; _quantity: number }
+        Returns: {
+          amount: number
+          business_id: string
+          business_name: string
+          cancelled_at: string | null
+          claimed_at: string | null
+          code: string
+          created_at: string
+          id: string
+          paid_at: string | null
+          payment_account: string | null
+          payment_method: string | null
+          payment_reference: string | null
+          price_per_kg: number | null
+          pricing_mode: string
+          quantity: number
+          seller_id: string | null
+          seller_name: string | null
+          status: Database["public"]["Enums"]["purchase_status"]
+          unit_price: number
+          weight_kg: number | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "purchases"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       _setup_account: {
         Args: {
           _account_type: Database["public"]["Enums"]["app_role"]
@@ -267,21 +392,67 @@ export type Database = {
         }
         Returns: undefined
       }
+      add_collector: { Args: { _email: string }; Returns: undefined }
+      assign_pickup: {
+        Args: { _collector_id: string; _id: string; _zone: string }
+        Returns: {
+          address: string
+          cancelled_at: string | null
+          collected_at: string | null
+          collector_id: string | null
+          collector_name: string | null
+          contact_name: string
+          created_at: string
+          district: string
+          estimate_mode: string
+          estimate_quantity: number | null
+          id: string
+          lat: number | null
+          lng: number | null
+          on_the_way_at: string | null
+          phone: string
+          photo_path: string | null
+          pickup_date: string
+          purchase_id: string | null
+          reference: string
+          scheduled_at: string | null
+          status: Database["public"]["Enums"]["pickup_status"]
+          user_id: string
+          zone: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "pickup_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       cancel_pickup: {
         Args: { _id: string }
         Returns: {
           address: string
           cancelled_at: string | null
           collected_at: string | null
+          collector_id: string | null
+          collector_name: string | null
           contact_name: string
           created_at: string
           district: string
+          estimate_mode: string
+          estimate_quantity: number | null
           id: string
+          lat: number | null
+          lng: number | null
+          on_the_way_at: string | null
           phone: string
+          photo_path: string | null
           pickup_date: string
+          purchase_id: string | null
           reference: string
+          scheduled_at: string | null
           status: Database["public"]["Enums"]["pickup_status"]
           user_id: string
+          zone: string
         }
         SetofOptions: {
           from: "*"
@@ -327,6 +498,37 @@ export type Database = {
           _payment_account: string
           _payment_method: string
         }
+        Returns: {
+          amount: number
+          business_id: string
+          business_name: string
+          cancelled_at: string | null
+          claimed_at: string | null
+          code: string
+          created_at: string
+          id: string
+          paid_at: string | null
+          payment_account: string | null
+          payment_method: string | null
+          payment_reference: string | null
+          price_per_kg: number | null
+          pricing_mode: string
+          quantity: number
+          seller_id: string | null
+          seller_name: string | null
+          status: Database["public"]["Enums"]["purchase_status"]
+          unit_price: number
+          weight_kg: number | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "purchases"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      complete_pickup: {
+        Args: { _id: string; _mode: string; _quantity: number }
         Returns: {
           amount: number
           business_id: string
@@ -406,28 +608,18 @@ export type Database = {
         }
         Returns: boolean
       }
-      mark_pickup_collected: {
-        Args: { _id: string }
+      list_team: {
+        Args: Record<PropertyKey, never>
         Returns: {
-          address: string
-          cancelled_at: string | null
-          collected_at: string | null
-          contact_name: string
-          created_at: string
-          district: string
+          email: string
+          full_name: string
           id: string
-          phone: string
-          pickup_date: string
-          reference: string
-          status: Database["public"]["Enums"]["pickup_status"]
-          user_id: string
-        }
-        SetofOptions: {
-          from: "*"
-          to: "pickup_requests"
-          isOneToOne: true
-          isSetofReturn: false
-        }
+          role: Database["public"]["Enums"]["app_role"]
+        }[]
+      }
+      mark_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       mark_purchase_paid: {
         Args: { _id: string; _reference?: string }
@@ -474,26 +666,77 @@ export type Database = {
         }
         Returns: undefined
       }
+      remove_collector: { Args: { _user_id: string }; Returns: undefined }
       request_pickup: {
         Args: {
           _address: string
-          _district: string
+          _estimate_mode: string
+          _estimate_quantity: number
+          _lat?: number
+          _lng?: number
           _phone: string
-          _reference?: string
+          _photo_path?: string
+          _reference: string
+          _zone: string
         }
         Returns: {
           address: string
           cancelled_at: string | null
           collected_at: string | null
+          collector_id: string | null
+          collector_name: string | null
           contact_name: string
           created_at: string
           district: string
+          estimate_mode: string
+          estimate_quantity: number | null
           id: string
+          lat: number | null
+          lng: number | null
+          on_the_way_at: string | null
           phone: string
+          photo_path: string | null
           pickup_date: string
+          purchase_id: string | null
           reference: string
+          scheduled_at: string | null
           status: Database["public"]["Enums"]["pickup_status"]
           user_id: string
+          zone: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "pickup_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      start_pickup: {
+        Args: { _id: string }
+        Returns: {
+          address: string
+          cancelled_at: string | null
+          collected_at: string | null
+          collector_id: string | null
+          collector_name: string | null
+          contact_name: string
+          created_at: string
+          district: string
+          estimate_mode: string
+          estimate_quantity: number | null
+          id: string
+          lat: number | null
+          lng: number | null
+          on_the_way_at: string | null
+          phone: string
+          photo_path: string | null
+          pickup_date: string
+          purchase_id: string | null
+          reference: string
+          scheduled_at: string | null
+          status: Database["public"]["Enums"]["pickup_status"]
+          user_id: string
+          zone: string
         }
         SetofOptions: {
           from: "*"
@@ -504,8 +747,13 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "user" | "business" | "collector"
-      pickup_status: "requested" | "collected" | "cancelled"
+      app_role: "user" | "business" | "collector" | "admin"
+      pickup_status:
+        | "requested"
+        | "collected"
+        | "cancelled"
+        | "scheduled"
+        | "on_the_way"
       purchase_status: "pending" | "claimed" | "paid" | "cancelled"
     }
     CompositeTypes: {
@@ -634,8 +882,14 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["user", "business", "collector"],
-      pickup_status: ["requested", "collected", "cancelled"],
+      app_role: ["user", "business", "collector", "admin"],
+      pickup_status: [
+        "requested",
+        "collected",
+        "cancelled",
+        "scheduled",
+        "on_the_way",
+      ],
       purchase_status: ["pending", "claimed", "paid", "cancelled"],
     },
   },
