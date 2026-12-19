@@ -97,7 +97,9 @@ export function LocationPicker({
         <p className="min-w-0 text-xs text-muted-foreground">
           {value
             ? "Ubicación marcada. Arrastra el pin si necesitas ajustarla."
-            : "Toca el mapa para marcar tu casa."}
+            : failed
+              ? "Aún no marcaste tu ubicación."
+              : "Toca el mapa para marcar tu casa."}
         </p>
         <Button type="button" variant="outline" size="sm" className="rounded-full" onClick={locate}>
           <LocateFixed /> Usar mi ubicación
